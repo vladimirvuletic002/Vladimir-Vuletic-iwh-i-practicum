@@ -1,0 +1,26 @@
+doctype html
+html(lang="en")
+	head
+		title #{title}
+		meta(name="viewport" content="width=device-width, initial-scale=1")
+		link(rel="stylesheet", href="/css/style.css")
+	body
+
+		h1 Add/Update Custom Object Record
+
+		a(href='/') Return to the homepage
+		
+		.form-wrapper
+
+
+			form(method="POST")
+				label(for="name") Name:
+				input(type="text" name="name" required)
+
+				label(for="director") Director:
+				input(type="text" name="director")
+
+				label(for="year") Year:
+				input(type="number" name="year")
+
+				input(type="submit" value="Submit")

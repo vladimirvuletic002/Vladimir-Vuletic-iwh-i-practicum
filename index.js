@@ -21,6 +21,8 @@ app.get('/', async (req, res) => {
 		'Content-Type': 'application/json'
 	};
 
+	//const props = 'https://api.hubspot.com/crm/v3/properties/2-257432278';
+
 	try{
 		const response = await axios.get(movies, {headers});
 		//res.json(response.data.results);
@@ -38,13 +40,39 @@ app.get('/', async (req, res) => {
 
 // * Code for Route 2 goes here
 app.get('/update-cobj', async (req,res) => {
-
+	res.render('update', {title: 'Update Custom Object Form | Integrating With HubSpot | Practicum'});	
 });
 
 
 // TODO: ROUTE 3 - Create a new app.post route for the custom objects form to create or update your custom object data. Once executed, redirect the user to the homepage.
 
 // * Code for Route 3 goes here
+app.post('/update-cobj', async (req,res) => {
+	const update = {
+		properties: {
+			"name": req.body.name,
+			"director": req.body.director,
+			"year": req.body.year
+		}
+	};	
+
+	const updateURL = 'https://api.hubspot.com/crm/v3/objects/2-257432278';
+
+	const headers = {
+		Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+		'Content-Type': 'application/json'
+	};
+
+	try{
+		const response = await axios.post(updateURL, update, { headers });
+		//if(response.data.createdAt)
+		res.redirect('/');
+	}
+	catch(e){
+		console.error(e);
+	}
+	
+});
 
 /** 
 * * This is sample code to give you a reference for how you should structure your calls. 
