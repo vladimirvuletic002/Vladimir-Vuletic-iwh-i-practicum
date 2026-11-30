@@ -2,32 +2,33 @@
 
 body, * {
     font-family: 'Roboto', sans-serif;
-    margin: 0;
-    padding: 0;
+    
 }
 
 h1 {
     margin: 1rem;
 }
 
-.cards {
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
+table{
+	margin-top: 10px;
+	margin-left: 10px;
 }
 
-.card {
-    flex-basis: 31%;
-    margin: 1rem 0.4rem;
-    padding: 1rem 0.4rem 2.5rem 0.4rem;
-    border: solid 1px lightgrey;
-    border-radius: 15px;
-    box-shadow: 3px 2px 6px lightgrey;
+table th{
+	background: pink;
 }
 
-.card__email {
-    font-size: 1rem;
+table td{
+	border: 1px solid gray;
+}
+
+table th,td{
+	padding: 5px;
+}
+
+a {
+	margin: 10px;
+	margin-bottom: 5px;
 }
 
 .form-wrapper {
